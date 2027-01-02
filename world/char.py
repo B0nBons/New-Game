@@ -2,12 +2,15 @@
 
 class Character:
     def __init__(self, name): # NOTE NOTE might add a seperate level func that will scale stats
+# NOTE if i want to use this for enemies, add keyargs and errror catching for bad stats
+        self.max_health = 100 # will scale proportionatly according to level, prolly later
         self.health = 100
         self.defense = 10
         self.speed = 20
-        self.offense = 10
+        self.attack = 10 # why did i name ts offense
         self.name = name # so if you wanna be called tim, char class will use tim
         self.level = 1 # upon init, user is level 1/??
+        # NOTE maybe add default weapon and armor init? might make logic weird later on if theres nothing
 
     def change_level(self, change):
         # NO protection against losing levels, unless losing level causes level to become <= 0
@@ -19,10 +22,44 @@ class Character:
         elif change > 0:
             print(f"Your level increased! {self.level} -> {self.level + change}")
             self.level += 1
+            # RIGHT HERE SHOULD BE ALL THE STAT INCREASES AND SUCH
             return True
         # should be all the error handling, DO NOT PASS A NEGATIVE TO THIS
 
+# THE MAIN STATS NOTE NOTE NOTE
+# health
+# defense
+# speed
+# attack
+# NO MAGIC STATS, PASSIVES/ABILITIES, ETC
+
     def change_stat(self, stat, amount):
+        stat = stat.lower().strip() # just in case i do bad input
+        if stat == "health":
+            if self.health - amount <= 0:
+                print(f"Oh no! You've run out of health!")
+                return False
+                # false/true should be evaluated within context, so if stat passed is healthy, check for true/false to signify gameover
+            elif amount > 0:
+                if amount + self.health >= self.max_health:
+                    print(f"You healed to max.")
+                    self.health = self.max_health # i hate classes
+                else:
+                    print(f"You healed {amount}; now at {self.health + amount}")
+                    self.health += amount
+            elif amount < 0:
+                # since we initally check if health - lost hp causes a loss, this only needs to do 1 calc of what hp is when non fatal hit is taken
+                if self.health / amount >= 25:
+                    print(f"You took a heavy hit; now at {self.health + amount}") # we do + amount bc amount will be negative, - a neg is pos
+                    self.health += amount
+                else:
+                    print(f"You took a light hit; now at {self.health + amount}") # light hit
+                    self.health += amount
+            else:
+                print("And yet, nothing changed.")
+                # just in case.............. i guess
+
+
         if amount < 0:
             print(f"{stat.title()} decreased by {stat}; now at ") # i just realised this wont work and will have to be if statements
             # stat decr; not doing temp stat changes in this, rather get main functional things working instead

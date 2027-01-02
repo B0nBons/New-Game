@@ -44,20 +44,36 @@ class Character:
                 if amount + self.health >= self.max_health:
                     print(f"You healed to max.")
                     self.health = self.max_health # i hate classes
+                    return True
                 else:
                     print(f"You healed {amount}; now at {self.health + amount}")
                     self.health += amount
+                    return True
             elif amount < 0:
                 # since we initally check if health - lost hp causes a loss, this only needs to do 1 calc of what hp is when non fatal hit is taken
                 if self.health / amount >= 25:
                     print(f"You took a heavy hit; now at {self.health + amount}") # we do + amount bc amount will be negative, - a neg is pos
                     self.health += amount
+                    retrun True # i forgot to add return trues/falses
                 else:
                     print(f"You took a light hit; now at {self.health + amount}") # light hit
                     self.health += amount
+                    return True
             else:
                 print("And yet, nothing changed.")
+                return True
                 # just in case.............. i guess
+        # THIS ENTIRE BLOCK ABOVE IS ONLY FOR HEALTH - BELOW IS FOR DEFENSE!!!!
+
+        elif stat == "defense":
+            if self.defense - amount <= 0: # cap def min at 1
+                print(f"Your defense majorly drops; it is now at 1.")
+                self.defense = 1
+                return True
+            # NOTE look over this logic later, i think this statement needs better proofing(?)
+        # NOTE make sure to do if amoun tis zero via else statement
+        elif amount > 0:
+            # and now we have to add in a func that will calc max values for hp/def. AHAEURHEUHFEAH
 
 
         if amount < 0:

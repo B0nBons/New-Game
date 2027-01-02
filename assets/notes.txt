@@ -1,1 +1,3 @@
 This organisation is becoming terrible, this note will have debug info on all data and assets (moreso data)
+
+When changing the stat HEALTH, a return True means that the game continues. Return False means that the game must end
